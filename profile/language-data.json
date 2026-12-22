@@ -26,67 +26,67 @@
   "languages": [
     {
       "name": "TypeScript",
-      "size": 13966580,
-      "percentage": 48.9,
+      "size": 15421243,
+      "percentage": 51.37,
       "color": "#3178c6"
     },
     {
       "name": "Dart",
       "size": 13120331,
-      "percentage": 45.93,
+      "percentage": 43.71,
       "color": "#00B4AB"
     },
     {
       "name": "C++",
       "size": 348336,
-      "percentage": 1.22,
+      "percentage": 1.16,
       "color": "#f34b7d"
     },
     {
       "name": "C",
       "size": 301086,
-      "percentage": 1.05,
+      "percentage": 1.0,
       "color": "#555555"
     },
     {
       "name": "HTML",
       "size": 280214,
-      "percentage": 0.98,
+      "percentage": 0.93,
       "color": "#e34c26"
     },
     {
       "name": "CMake",
       "size": 192282,
-      "percentage": 0.67,
+      "percentage": 0.64,
       "color": "#DA3434"
     },
     {
       "name": "JavaScript",
       "size": 107290,
-      "percentage": 0.38,
+      "percentage": 0.36,
       "color": "#f1e05a"
     },
     {
       "name": "Java",
       "size": 101568,
-      "percentage": 0.36,
+      "percentage": 0.34,
       "color": "#b07219"
     },
     {
       "name": "CSS",
       "size": 49373,
-      "percentage": 0.17,
+      "percentage": 0.16,
       "color": "#663399"
     },
     {
       "name": "Kotlin",
       "size": 24702,
-      "percentage": 0.09,
+      "percentage": 0.08,
       "color": "#A97BFF"
     },
     {
       "name": "PLpgSQL",
-      "size": 21075,
+      "size": 21473,
       "percentage": 0.07,
       "color": "#336790"
     },
