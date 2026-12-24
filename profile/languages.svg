@@ -29,15 +29,15 @@
     <rect
       x="45"
       y="82"
-      width="390.86800000000005"
+      width="391.324"
       height="18"
       fill="#3178c6"
     />
     
     <rect
-      x="435.86800000000005"
+      x="436.324"
       y="82"
-      width="331.816"
+      width="331.36"
       height="18"
       fill="#00B4AB"
     />
@@ -115,7 +115,7 @@
       font-size="13"
       font-family="Arial, sans-serif"
     >
-      51.43%
+      51.49%
     </text>
     
     <circle
@@ -143,7 +143,7 @@
       font-size="13"
       font-family="Arial, sans-serif"
     >
-      43.66%
+      43.60%
     </text>
     
     <circle
