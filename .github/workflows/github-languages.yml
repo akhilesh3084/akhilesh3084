@@ -134,7 +134,8 @@ jobs:
           import os
           from collections import defaultdict
 
-          repositories = {}
+          public_repositories = {}
+          counted_repositories = {}
 
           for filename in glob.glob("language-data/*.json"):
 
@@ -163,27 +164,32 @@ jobs:
                       if not repo:
                           continue
 
-                      # Count private work elsewhere as totals only.
-                      # Never publish private or company repository names.
-                      if repo.get("isPrivate", True):
-                          continue
-
                       name = repo["nameWithOwner"]
 
-                      # Keep one copy of each public repository.
-                      repositories[name] = repo
+                      # Use private repos for language totals only.
+                      counted_repositories[name] = repo
+
+                      # Publish public repository names only.
+                      if not repo.get("isPrivate", True):
+                          public_repositories[name] = repo
 
           print()
-          print("Repositories found:")
+          print("Public repositories listed:")
           print()
 
-          for repo in sorted(repositories):
+          for repo in sorted(public_repositories):
               print(" -", repo)
+
+          print()
+          print(
+              "Repositories counted for languages:",
+              len(counted_repositories)
+          )
 
           languages = defaultdict(int)
           colors = {}
 
-          for repo in repositories.values():
+          for repo in counted_repositories.values():
 
               language_edges = (
                   repo
@@ -215,7 +221,7 @@ jobs:
 
           result = {
               "repositories": sorted(
-                  repositories.keys()
+                  public_repositories.keys()
               ),
               "languages": []
           }
@@ -245,7 +251,10 @@ jobs:
 
           leaked = [
               name for name in result["repositories"]
-              if name.lower().startswith("local-street/")
+              if (
+                  name.lower().startswith("local-street/")
+                  or name not in public_repositories
+              )
           ]
           if leaked:
               raise SystemExit(
