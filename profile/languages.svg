@@ -29,57 +29,65 @@
     <rect
       x="45"
       y="82"
-      width="261.972"
+      width="393.07199999999995"
       height="18"
       fill="#3178c6"
     />
     
     <rect
-      x="306.972"
+      x="438.07199999999995"
       y="82"
-      width="203.832"
+      width="329.764"
+      height="18"
+      fill="#00B4AB"
+    />
+    
+    <rect
+      x="767.836"
+      y="82"
+      width="8.739999999999998"
+      height="18"
+      fill="#f34b7d"
+    />
+    
+    <rect
+      x="776.576"
+      y="82"
+      width="7.6"
+      height="18"
+      fill="#555555"
+    />
+    
+    <rect
+      x="784.176"
+      y="82"
+      width="7.0680000000000005"
       height="18"
       fill="#e34c26"
     />
     
     <rect
-      x="510.804"
+      x="791.244"
       y="82"
-      width="159.296"
+      width="4.864000000000001"
       height="18"
-      fill="#b07219"
+      fill="#DA3434"
     />
     
     <rect
-      x="670.0999999999999"
+      x="796.1080000000001"
       y="82"
-      width="77.444"
-      height="18"
-      fill="#663399"
-    />
-    
-    <rect
-      x="747.5439999999999"
-      y="82"
-      width="42.711999999999996"
+      width="2.66"
       height="18"
       fill="#f1e05a"
     />
     
     <rect
-      x="790.2559999999999"
+      x="798.768"
       y="82"
-      width="12.084000000000001"
+      width="2.5840000000000005"
       height="18"
-      fill="#336790"
-    />
-    
-    <rect
-      x="802.3399999999998"
-      y="82"
-      width="2.66"
-      height="18"
-      fill="#384d54"
+      fill="#b07219"
     />
     
     <circle
@@ -107,14 +115,14 @@
       font-size="13"
       font-family="Arial, sans-serif"
     >
-      34.47%
+      51.72%
     </text>
     
     <circle
       cx="285"
       cy="140"
       r="5"
-      fill="#e34c26"
+      fill="#00B4AB"
     />
 
     <text
@@ -124,7 +132,7 @@
       font-size="14"
       font-family="Arial, sans-serif"
     >
-      HTML
+      Dart
     </text>
 
     <text
@@ -135,14 +143,14 @@
       font-size="13"
       font-family="Arial, sans-serif"
     >
-      26.82%
+      43.39%
     </text>
     
     <circle
       cx="515"
       cy="140"
       r="5"
-      fill="#b07219"
+      fill="#f34b7d"
     />
 
     <text
@@ -152,7 +160,7 @@
       font-size="14"
       font-family="Arial, sans-serif"
     >
-      Java
+      C++
     </text>
 
     <text
@@ -163,14 +171,14 @@
       font-size="13"
       font-family="Arial, sans-serif"
     >
-      20.96%
+      1.15%
     </text>
     
     <circle
       cx="55"
       cy="185"
       r="5"
-      fill="#663399"
+      fill="#555555"
     />
 
     <text
@@ -180,7 +188,7 @@
       font-size="14"
       font-family="Arial, sans-serif"
     >
-      CSS
+      C
     </text>
 
     <text
@@ -191,14 +199,14 @@
       font-size="13"
       font-family="Arial, sans-serif"
     >
-      10.19%
+      1.00%
     </text>
     
     <circle
       cx="285"
       cy="185"
       r="5"
-      fill="#f1e05a"
+      fill="#e34c26"
     />
 
     <text
@@ -208,7 +216,7 @@
       font-size="14"
       font-family="Arial, sans-serif"
     >
-      JavaScript
+      HTML
     </text>
 
     <text
@@ -219,14 +227,14 @@
       font-size="13"
       font-family="Arial, sans-serif"
     >
-      5.62%
+      0.93%
     </text>
     
     <circle
       cx="515"
       cy="185"
       r="5"
-      fill="#336790"
+      fill="#DA3434"
     />
 
     <text
@@ -236,7 +244,7 @@
       font-size="14"
       font-family="Arial, sans-serif"
     >
-      PLpgSQL
+      CMake
     </text>
 
     <text
@@ -247,14 +255,14 @@
       font-size="13"
       font-family="Arial, sans-serif"
     >
-      1.59%
+      0.64%
     </text>
     
     <circle
       cx="55"
       cy="230"
       r="5"
-      fill="#384d54"
+      fill="#f1e05a"
     />
 
     <text
@@ -264,7 +272,7 @@
       font-size="14"
       font-family="Arial, sans-serif"
     >
-      Dockerfile
+      JavaScript
     </text>
 
     <text
@@ -276,6 +284,34 @@
       font-family="Arial, sans-serif"
     >
       0.35%
+    </text>
+    
+    <circle
+      cx="285"
+      cy="230"
+      r="5"
+      fill="#b07219"
+    />
+
+    <text
+      x="299"
+      y="235"
+      fill="#f0f6fc"
+      font-size="14"
+      font-family="Arial, sans-serif"
+    >
+      Java
+    </text>
+
+    <text
+      x="430"
+      y="235"
+      text-anchor="end"
+      fill="#8b949e"
+      font-size="13"
+      font-family="Arial, sans-serif"
+    >
+      0.34%
     </text>
     
 </svg>

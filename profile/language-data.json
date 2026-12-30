@@ -12,45 +12,111 @@
   "languages": [
     {
       "name": "TypeScript",
-      "size": 167009,
-      "percentage": 34.47,
+      "size": 15637622,
+      "percentage": 51.72,
       "color": "#3178c6"
     },
     {
+      "name": "Dart",
+      "size": 13120331,
+      "percentage": 43.39,
+      "color": "#00B4AB"
+    },
+    {
+      "name": "C++",
+      "size": 348336,
+      "percentage": 1.15,
+      "color": "#f34b7d"
+    },
+    {
+      "name": "C",
+      "size": 301086,
+      "percentage": 1.0,
+      "color": "#555555"
+    },
+    {
       "name": "HTML",
-      "size": 129956,
-      "percentage": 26.82,
+      "size": 280214,
+      "percentage": 0.93,
       "color": "#e34c26"
+    },
+    {
+      "name": "CMake",
+      "size": 192282,
+      "percentage": 0.64,
+      "color": "#DA3434"
+    },
+    {
+      "name": "JavaScript",
+      "size": 107290,
+      "percentage": 0.35,
+      "color": "#f1e05a"
     },
     {
       "name": "Java",
       "size": 101568,
-      "percentage": 20.96,
+      "percentage": 0.34,
       "color": "#b07219"
     },
     {
       "name": "CSS",
       "size": 49373,
-      "percentage": 10.19,
+      "percentage": 0.16,
       "color": "#663399"
     },
     {
-      "name": "JavaScript",
-      "size": 27218,
-      "percentage": 5.62,
-      "color": "#f1e05a"
+      "name": "Kotlin",
+      "size": 24702,
+      "percentage": 0.08,
+      "color": "#A97BFF"
     },
     {
       "name": "PLpgSQL",
-      "size": 7728,
-      "percentage": 1.59,
+      "size": 21473,
+      "percentage": 0.07,
       "color": "#336790"
     },
     {
+      "name": "Swift",
+      "size": 15449,
+      "percentage": 0.05,
+      "color": "#F05138"
+    },
+    {
+      "name": "Shell",
+      "size": 12154,
+      "percentage": 0.04,
+      "color": "#89e051"
+    },
+    {
       "name": "Dockerfile",
-      "size": 1692,
-      "percentage": 0.35,
+      "size": 8273,
+      "percentage": 0.03,
       "color": "#384d54"
+    },
+    {
+      "name": "Ruby",
+      "size": 7669,
+      "percentage": 0.03,
+      "color": "#701516"
+    },
+    {
+      "name": "EJS",
+      "size": 6843,
+      "percentage": 0.02,
+      "color": "#a91e50"
+    },
+    {
+      "name": "PowerShell",
+      "size": 707,
+      "percentage": 0.0,
+      "color": "#012456"
+    },
+    {
+      "name": "Objective-C",
+      "size": 76,
+      "percentage": 0.0,
+      "color": "#438eff"
     }
   ]
 }
