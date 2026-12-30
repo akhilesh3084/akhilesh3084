@@ -64,6 +64,7 @@ jobs:
             exit 1
           fi
 
+          set +e
           gh api graphql \
             -f query='
               query($login: String!) {
@@ -82,7 +83,29 @@ jobs:
               }' \
             -F login="${{ github.repository_owner }}" \
             > trophy-repos.json
-          jq '{errors: (.errors // []), totalCount: .data.user.repositories.totalCount, nodeCount: (.data.user.repositories.nodes | length)}' trophy-repos.json
+          echo "trophy query exit: $?"
+          jq '{errors: (.errors // []), totalCount: .data.user.repositories.totalCount, nodeCount: ((.data.user.repositories.nodes // []) | length)}' trophy-repos.json || cat trophy-repos.json
+
+          gh api graphql \
+            -f query='
+              query($login: String!) {
+                user(login: $login) {
+                  repositories(first: 50, ownerAffiliations: OWNER, privacy: PUBLIC, orderBy: {direction: DESC, field: STARGAZERS}) {
+                    totalCount
+                    nodes {
+                      languages(first: 3, orderBy: {direction: DESC, field: SIZE}) {
+                        nodes { name }
+                      }
+                      stargazers { totalCount }
+                    }
+                  }
+                }
+              }' \
+            -F login="${{ github.repository_owner }}" \
+            > trophy-repos-public.json
+          echo "public trophy query exit: $?"
+          jq '{errors: (.errors // []), totalCount: .data.user.repositories.totalCount, nodeCount: ((.data.user.repositories.nodes // []) | length)}' trophy-repos-public.json || cat trophy-repos-public.json
+          set -e
 
       - name: Generate GitHub Trophies
         uses: soulteary/github-profile-trophy-action@v1.0.0
@@ -116,7 +139,7 @@ jobs:
           if label == "Unknown":
               raise SystemExit("Repositories trophy is still Unknown")
           PY
-          rm -f profile/trophy-full.svg public-repos.json trophy-repos.json
+          rm -f profile/trophy-full.svg public-repos.json trophy-repos.json trophy-repos-public.json
 
       # -------------------------
       # Commit everything
