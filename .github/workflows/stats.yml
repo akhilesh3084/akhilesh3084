@@ -44,7 +44,7 @@ jobs:
       - name: Generate GitHub Trophies
         uses: soulteary/github-profile-trophy-action@v1.0.0
         with:
-          options: username=${{ github.repository_owner }}&theme=onedark&column=6&row=2&margin-w=8&margin-h=8&no-bg=true&no-frame=true
+          options: username=${{ github.repository_owner }}&theme=onedark&column=6&row=2&margin-w=8&margin-h=8&no-bg=true&no-frame=true&rank=-?
           path: profile/trophy.svg
           token: ${{ secrets.PRIVATE_STATS_TOKEN }}
 

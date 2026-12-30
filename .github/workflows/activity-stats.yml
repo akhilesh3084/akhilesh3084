@@ -20,37 +20,101 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_STATS_TOKEN }}
         run: |
+          set -euo pipefail
+          mkdir -p activity-data
+
+          CURRENT_YEAR=$(date -u +%Y)
+          COMMITS=0
+          ISSUES=0
+          PRS=0
+          REVIEWS=0
+          RESTRICTED=0
+
+          for YEAR in $(seq 2023 $CURRENT_YEAR); do
+            if [ "$YEAR" -eq "$CURRENT_YEAR" ]; then
+              TO=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+            else
+              TO="${YEAR}-12-31T23:59:59Z"
+            fi
+            FROM="${YEAR}-01-01T00:00:00Z"
+
+            gh api graphql \
+              -f query='
+              query($from: DateTime!, $to: DateTime!) {
+                viewer {
+                  contributionsCollection(from: $from, to: $to) {
+                    totalCommitContributions
+                    totalIssueContributions
+                    totalPullRequestContributions
+                    totalPullRequestReviewContributions
+                    restrictedContributionsCount
+                  }
+                }
+              }' \
+              -F from="$FROM" \
+              -F to="$TO" \
+              > "activity-data/$YEAR.json"
+
+            COMMITS=$((COMMITS + $(jq '.data.viewer.contributionsCollection.totalCommitContributions' "activity-data/$YEAR.json")))
+            ISSUES=$((ISSUES + $(jq '.data.viewer.contributionsCollection.totalIssueContributions' "activity-data/$YEAR.json")))
+            PRS=$((PRS + $(jq '.data.viewer.contributionsCollection.totalPullRequestContributions' "activity-data/$YEAR.json")))
+            REVIEWS=$((REVIEWS + $(jq '.data.viewer.contributionsCollection.totalPullRequestReviewContributions' "activity-data/$YEAR.json")))
+            RESTRICTED=$((RESTRICTED + $(jq '.data.viewer.contributionsCollection.restrictedContributionsCount' "activity-data/$YEAR.json")))
+          done
+
           gh api graphql \
             -f query='
-            query($from: DateTime!) {
+            query {
               viewer {
-                login
-                contributionsCollection(from: $from) {
-                  totalCommitContributions
-                  totalIssueContributions
-                  totalPullRequestContributions
-                  totalPullRequestReviewContributions
-                  totalRepositoriesWithContributedCommits
-                  totalRepositoriesWithContributedIssues
-                  totalRepositoriesWithContributedPullRequests
-                  totalRepositoriesWithContributedPullRequestReviews
+                pullRequests { totalCount }
+                issues { totalCount }
+                contributionsCollection {
+                  contributionCalendar { totalContributions }
                   restrictedContributionsCount
+                  totalRepositoriesWithContributedCommits
+                  totalRepositoriesWithContributedPullRequests
                 }
               }
             }' \
-            -F from="2000-01-01T00:00:00Z" \
+            > activity-data/totals.json
+
+          ALL_PRS=$(jq '.data.viewer.pullRequests.totalCount' activity-data/totals.json)
+          ALL_ISSUES=$(jq '.data.viewer.issues.totalCount' activity-data/totals.json)
+          TOTAL=$(jq '.data.viewer.contributionsCollection.contributionCalendar.totalContributions' activity-data/totals.json)
+          COMMIT_REPOS=$(jq '.data.viewer.contributionsCollection.totalRepositoriesWithContributedCommits' activity-data/totals.json)
+          PR_REPOS=$(jq '.data.viewer.contributionsCollection.totalRepositoriesWithContributedPullRequests' activity-data/totals.json)
+
+          # Prefer all-time PR/issue totals. Private contributions stay as a
+          # single anonymized count when the token cannot see private details.
+          if [ "$ALL_PRS" -gt "$PRS" ]; then
+            PRS=$ALL_PRS
+          fi
+          if [ "$ALL_ISSUES" -gt "$ISSUES" ]; then
+            ISSUES=$ALL_ISSUES
+          fi
+
+          jq -n \
+            --argjson commits "$COMMITS" \
+            --argjson issues "$ISSUES" \
+            --argjson prs "$PRS" \
+            --argjson reviews "$REVIEWS" \
+            --argjson restricted "$RESTRICTED" \
+            --argjson total "$TOTAL" \
+            --argjson commitRepos "$COMMIT_REPOS" \
+            --argjson prRepos "$PR_REPOS" \
+            '{commits:$commits, issues:$issues, prs:$prs, reviews:$reviews, restricted:$restricted, total:$total, commitRepos:$commitRepos, prRepos:$prRepos}' \
             > activity-data.json
 
       - name: Generate SVG card
         run: |
           mkdir -p profile
 
-          COMMITS=$(jq '.data.viewer.contributionsCollection.totalCommitContributions' activity-data.json)
-          ISSUES=$(jq '.data.viewer.contributionsCollection.totalIssueContributions' activity-data.json)
-          PRS=$(jq '.data.viewer.contributionsCollection.totalPullRequestContributions' activity-data.json)
-          REVIEWS=$(jq '.data.viewer.contributionsCollection.totalPullRequestReviewContributions' activity-data.json)
-          COMMIT_REPOS=$(jq '.data.viewer.contributionsCollection.totalRepositoriesWithContributedCommits' activity-data.json)
-          PR_REPOS=$(jq '.data.viewer.contributionsCollection.totalRepositoriesWithContributedPullRequests' activity-data.json)
+          COMMITS=$(jq '.commits' activity-data.json)
+          ISSUES=$(jq '.issues' activity-data.json)
+          PRS=$(jq '.prs' activity-data.json)
+          REVIEWS=$(jq '.reviews' activity-data.json)
+          COMMIT_REPOS=$(jq '.commitRepos' activity-data.json)
+          PR_REPOS=$(jq '.prRepos' activity-data.json)
 
           cat > profile/activity-stats.svg <<EOF
           <svg width="850" height="220" viewBox="0 0 850 220" xmlns="http://www.w3.org/2000/svg">

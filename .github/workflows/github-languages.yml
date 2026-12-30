@@ -50,6 +50,7 @@ jobs:
                     ) {
                       repository {
                         nameWithOwner
+                        isPrivate
                         languages(
                           first: 10
                           orderBy: {
@@ -73,6 +74,7 @@ jobs:
                     ) {
                       repository {
                         nameWithOwner
+                        isPrivate
                         languages(
                           first: 10
                           orderBy: {
@@ -96,6 +98,7 @@ jobs:
                     ) {
                       repository {
                         nameWithOwner
+                        isPrivate
                         languages(
                           first: 10
                           orderBy: {
@@ -160,9 +163,14 @@ jobs:
                       if not repo:
                           continue
 
+                      # Count private work elsewhere as totals only.
+                      # Never publish private or company repository names.
+                      if repo.get("isPrivate", True):
+                          continue
+
                       name = repo["nameWithOwner"]
 
-                      # Keep one copy of each repository.
+                      # Keep one copy of each public repository.
                       repositories[name] = repo
 
           print()
@@ -234,6 +242,15 @@ jobs:
               })
 
           os.makedirs("profile", exist_ok=True)
+
+          leaked = [
+              name for name in result["repositories"]
+              if name.lower().startswith("local-street/")
+          ]
+          if leaked:
+              raise SystemExit(
+                  "Refusing to publish private company repository names"
+              )
 
           with open(
               "profile/language-data.json",
