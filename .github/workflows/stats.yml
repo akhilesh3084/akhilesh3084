@@ -41,12 +41,62 @@ jobs:
       # -------------------------
       # GitHub Trophies
       # -------------------------
+      - name: Verify public repository stats
+        env:
+          GH_TOKEN: ${{ secrets.PRIVATE_STATS_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api graphql \
+            -f query='
+              query($login: String!) {
+                user(login: $login) {
+                  repositories(ownerAffiliations: OWNER, privacy: PUBLIC) {
+                    totalCount
+                  }
+                }
+              }' \
+            -F login="${{ github.repository_owner }}" \
+            > public-repos.json
+          jq '{errors: (.errors // []), publicRepositories: .data.user.repositories.totalCount}' public-repos.json
+          COUNT=$(jq -r '.data.user.repositories.totalCount // empty' public-repos.json)
+          if [ -z "$COUNT" ] || [ "$COUNT" -lt 1 ]; then
+            echo "Public repository count is unavailable"
+            exit 1
+          fi
+
       - name: Generate GitHub Trophies
         uses: soulteary/github-profile-trophy-action@v1.0.0
         with:
           options: username=${{ github.repository_owner }}&theme=onedark&column=6&row=2&margin-w=8&margin-h=8&no-bg=true&no-frame=true
+          path: profile/trophy-full.svg
+          token: ${{ secrets.PRIVATE_STATS_TOKEN }}
+
+      - name: Hide empty trophies
+        uses: soulteary/github-profile-trophy-action@v1.0.0
+        with:
+          options: username=${{ github.repository_owner }}&theme=onedark&column=6&row=2&margin-w=8&margin-h=8&no-bg=true&no-frame=true&rank=-?
           path: profile/trophy.svg
           token: ${{ secrets.PRIVATE_STATS_TOKEN }}
+
+      - name: Confirm repositories trophy
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          svg = Path("profile/trophy-full.svg").read_text(encoding="utf-8")
+          match = re.search(
+              r"Repositories\s*</text>\s*<text[^>]*>\s*([^<]+)",
+              svg,
+          )
+          if not match:
+              raise SystemExit("Repositories trophy is missing")
+          label = match.group(1).strip()
+          print(f"Repositories trophy: {label}")
+          if label == "Unknown":
+              raise SystemExit("Repositories trophy is still Unknown")
+          PY
+          rm -f profile/trophy-full.svg public-repos.json
 
       # -------------------------
       # Commit everything
