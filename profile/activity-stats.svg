@@ -34,7 +34,7 @@
         font-size="27"
         font-family="Arial, sans-serif"
         font-weight="600">
-    69
+    950
   </text>
 
   <!-- PRs -->
@@ -52,7 +52,7 @@
         font-size="27"
         font-family="Arial, sans-serif"
         font-weight="600">
-    1
+    839
   </text>
 
   <!-- Issues -->
@@ -106,7 +106,7 @@
         font-size="27"
         font-family="Arial, sans-serif"
         font-weight="600">
-    6
+    20
   </text>
 
   <!-- PR Repos -->
@@ -124,7 +124,7 @@
         font-size="27"
         font-family="Arial, sans-serif"
         font-weight="600">
-    0
+    14
   </text>
 
 </svg>
