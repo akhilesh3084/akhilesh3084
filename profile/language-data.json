@@ -13,20 +13,20 @@
   "languages": [
     {
       "name": "TypeScript",
-      "size": 15678899,
-      "percentage": 51.6,
+      "size": 15688775,
+      "percentage": 51.56,
       "color": "#3178c6"
     },
     {
       "name": "Dart",
       "size": 13120331,
-      "percentage": 43.18,
+      "percentage": 43.12,
       "color": "#00B4AB"
     },
     {
       "name": "C++",
       "size": 348336,
-      "percentage": 1.15,
+      "percentage": 1.14,
       "color": "#f34b7d"
     },
     {
@@ -37,7 +37,7 @@
     },
     {
       "name": "HTML",
-      "size": 280214,
+      "size": 280834,
       "percentage": 0.92,
       "color": "#e34c26"
     },
@@ -49,8 +49,8 @@
     },
     {
       "name": "Python",
-      "size": 107626,
-      "percentage": 0.35,
+      "size": 138044,
+      "percentage": 0.45,
       "color": "#3572A5"
     },
     {
@@ -67,8 +67,8 @@
     },
     {
       "name": "CSS",
-      "size": 49373,
-      "percentage": 0.16,
+      "size": 54042,
+      "percentage": 0.18,
       "color": "#663399"
     },
     {
